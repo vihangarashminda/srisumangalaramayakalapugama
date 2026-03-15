@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Sumangalaramaya, Kalapugama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f8f4ec;
+      --surface:rgba(255,255,255,0.78);
+      --text:#2d241d;
+      --muted:#6c5b4f;
+      --gold:#c6922d;
+      --gold-deep:#8e6115;
+      --line:rgba(151,112,49,0.14);
+      --shadow:0 20px 60px rgba(81,52,16,0.12);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Poppins','Noto Sans Sinhala',sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(198,146,45,0.18), transparent 26%),
+        radial-gradient(circle at bottom right, rgba(184,93,22,0.12), transparent 24%),
+        linear-gradient(180deg,#fffaf2 0%, #f8f4ec 44%, #fff 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(157,122,72,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(157,122,72,0.045) 1px, transparent 1px);
+      background-size:52px 52px;
+      pointer-events:none;
+      z-index:-2;
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1200px, calc(100% - 32px));margin:auto}
+
+    .topbar{
+      background:linear-gradient(90deg,#7a4d12,#9c6110,#6f3c14);
+      color:#fff7e9;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+    .topbar-inner{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      min-height:54px;flex-wrap:wrap;padding:10px 0;
+    }
+    .topbar-left,.topbar-right{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+    .mini-item{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.96}
+
+    .navbar-wrap{
+      position:sticky;top:0;z-index:1000;
+      backdrop-filter:blur(18px);
+      background:rgba(255,255,255,0.78);
+      border-bottom:1px solid var(--line);
+      box-shadow:0 8px 30px rgba(85,58,18,0.05);
+    }
+    .navbar{
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+      min-height:82px;
+    }
+    .brand{display:flex;align-items:center;gap:14px;min-width:0}
+    .logo{
+      width:60px;height:60px;border-radius:20px;
+      background:linear-gradient(135deg,#f5d38a,#d48a1c);
+      box-shadow:0 12px 30px rgba(198,146,45,0.34);
+      display:grid;place-items:center;font-size:28px;
+      flex-shrink:0;
+    }
+    .brand-text h1{font-size:20px;line-height:1.2;font-weight:800;letter-spacing:.08em}
+    .brand-text p{font-size:12px;color:var(--muted);margin-top:4px}
+
+    .nav-desktop{display:flex;align-items:center;gap:8px}
+    .nav-link{
+      border:none;background:transparent;cursor:pointer;
+      padding:12px 16px;border-radius:999px;font-size:15px;font-weight:600;
+      color:#3e3128;transition:.25s ease;
+    }
+    .nav-link:hover{background:#fff3dc;color:var(--gold-deep)}
+
+    .actions{display:flex;align-items:center;gap:10px}
+    .lang-btn,.menu-btn,.cta-btn,.outline-btn{
+      border:none;cursor:pointer;transition:.25s ease;border-radius:999px;font-weight:700;
+    }
+    .lang-btn{
+      padding:12px 18px;background:#fff;border:1px solid rgba(198,146,45,0.22);color:#3b2d22;
+      box-shadow:0 10px 28px rgba(94,65,18,0.06);
+    }
+    .lang-btn:hover{transform:translateY(-1px);background:#fff8eb}
+    .menu-btn{
+      width:48px;height:48px;border-radius:16px;display:none;background:#fff2d8;border:1px solid rgba(198,146,45,0.18);
+      font-size:20px;color:#603e16;
+    }
+    .outline-btn{
+      background:rgba(255,255,255,0.88);color:#5d4428;padding:16px 24px;border:1px solid rgba(198,146,45,0.18);
+    }
+    .cta-btn{
+      background:linear-gradient(135deg,var(--gold),#a86f17);color:white;padding:16px 24px;
+      box-shadow:0 18px 36px rgba(182,126,24,0.28);
+    }
+
+    .mobile-panel{display:none;padding:0 0 16px}
+    .mobile-inner{
+      background:rgba(255,255,255,0.93);border:1px solid var(--line);border-radius:24px;padding:12px;
+      box-shadow:var(--shadow);
+    }
+    .mobile-link{
+      width:100%;display:flex;justify-content:space-between;align-items:center;
+      padding:14px 16px;border-radius:16px;border:none;background:transparent;
+      font-size:15px;font-weight:600;color:#413328;cursor:pointer;
+    }
+    .mobile-link:hover{background:#fff4e1}
+
+    .hero{padding:28px 0 70px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+    .badge{
+      display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;
+      background:rgba(255,255,255,0.8);border:1px solid rgba(198,146,45,0.16);font-size:14px;
+      color:#8e6115;box-shadow:0 12px 24px rgba(114,77,21,0.06);
+    }
+    .hero h2{font-size:clamp(34px,6vw,68px);line-height:1.08;font-weight:800;letter-spacing:-0.03em;margin-top:18px}
+    .hero p{margin-top:22px;font-size:18px;line-height:1.9;color:var(--muted);max-width:660px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+    .stat{
+      background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;
+      box-shadow:0 10px 28px rgba(93,61,19,0.06);backdrop-filter:blur(12px);
+    }
+    .stat strong{display:block;font-size:28px;color:var(--gold-deep)}
+    .stat span{display:block;margin-top:8px;color:var(--muted);font-size:14px;line-height:1.6}
+
+    .hero-visual{position:relative}
+    .glow{position:absolute;inset:-18px;background:radial-gradient(circle, rgba(226,177,65,0.22), transparent 60%);filter:blur(14px);z-index:0}
+    .slider{
+      position:relative;border-radius:36px;overflow:hidden;border:1px solid rgba(255,255,255,0.75);
+      background:#fff;box-shadow:0 30px 70px rgba(70,46,13,0.18);min-height:560px;z-index:1;
+    }
+    .slide{position:absolute;inset:0;opacity:0;transform:scale(1.05);transition:opacity 1s ease,transform 6s ease}
+    .slide.active{opacity:1;transform:scale(1)}
+    .slide img{width:100%;height:100%;object-fit:cover}
+    .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,15,10,0.08),rgba(26,18,11,0.67));z-index:2}
+    .hero-card-text{position:absolute;left:0;right:0;bottom:0;padding:34px;z-index:3;color:white}
+    .hero-tag{
+      display:inline-flex;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,0.14);
+      border:1px solid rgba(255,255,255,0.18);backdrop-filter:blur(10px);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    }
+    .hero-name{font-size:clamp(30px,4vw,52px);font-weight:800;line-height:1.14;margin-top:16px;letter-spacing:.18em;text-transform:uppercase}
+    .hero-place{font-size:clamp(16px,2vw,22px);margin-top:8px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,0.9)}
+    .hero-note{margin-top:14px;color:rgba(255,255,255,0.84);max-width:520px;line-height:1.85}
+    .dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+    .dot{width:10px;height:10px;border:none;border-radius:999px;background:#daba78;cursor:pointer;transition:.25s ease}
+    .dot.active{width:38px;background:var(--gold-deep)}
+
+    section{padding:90px 0}
+    .section-title{text-align:center;max-width:830px;margin:0 auto 52px}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+      background:rgba(255,255,255,0.84);border:1px solid rgba(198,146,45,0.18);
+      color:var(--gold-deep);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    }
+    .section-title h3{font-size:clamp(30px,4vw,52px);margin-top:18px;line-height:1.18}
+    .section-title p{font-size:17px;line-height:1.9;color:var(--muted);margin-top:16px}
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .card{
+      background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:30px;
+      box-shadow:0 18px 48px rgba(84,57,17,0.08);backdrop-filter:blur(16px);
+    }
+    .card h4{font-size:28px;line-height:1.3;margin-bottom:12px}
+    .card p{line-height:1.95;color:var(--muted)}
+
+    .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .feature-card{
+      background:rgba(255,255,255,0.86);border:1px solid var(--line);border-radius:28px;padding:24px;
+      box-shadow:0 14px 34px rgba(85,58,18,0.07);transition:.28s ease;
+    }
+    .feature-card:hover{transform:translateY(-6px)}
+    .icon-box{
+      width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:24px;
+      background:linear-gradient(135deg,#f9e4ac,#ebb65e);margin-bottom:16px;
+    }
+    .feature-card h5{font-size:20px;margin-bottom:8px}
+    .feature-card p{font-size:15px;line-height:1.8;color:var(--muted)}
+
+    .dark-section{background:linear-gradient(135deg,#2c1f15,#6e4315 55%, #2e1d12);color:white;position:relative;overflow:hidden}
+    .dark-section::before{
+      content:"";position:absolute;inset:0;
+      background:radial-gradient(circle at top left, rgba(255,195,88,0.22), transparent 25%), radial-gradient(circle at bottom right, rgba(255,176,95,0.16), transparent 28%);
+    }
+    .dark-section .container{position:relative;z-index:1}
+    .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .timeline .card{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.12);color:white}
+    .timeline .card p{color:rgba(255,255,255,0.82)}
+
+    .event-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .event-card{padding:24px;border-radius:28px;background:rgba(255,255,255,0.9);border:1px solid var(--line);box-shadow:0 14px 34px rgba(84,57,17,0.08)}
+    .event-time{display:flex;justify-content:space-between;align-items:center;color:var(--gold-deep);font-size:14px;font-weight:700}
+    .event-card h5{font-size:21px;margin-top:18px}
+    .event-card p{color:var(--muted);line-height:1.8;margin-top:10px}
+
+    .split-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+    .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(198,146,45,0.18);border-radius:28px;overflow:hidden;margin-top:26px}
+    .mini-grid .cell{background:white;padding:22px}
+    .mini-grid .cell strong{display:block;color:var(--gold-deep);font-size:14px}
+    .mini-grid .cell h6{font-size:18px;margin:10px 0 8px}
+    .mini-grid .cell p{font-size:14px;line-height:1.7;color:var(--muted)}
+
+    .offer-card{background:linear-gradient(135deg,#b98119,#8c4f15);color:white;border-radius:30px;padding:34px;box-shadow:0 22px 58px rgba(140,79,21,0.28)}
+    .offer-card .icon-box{background:rgba(255,255,255,0.14);color:white}
+    .offer-card p{color:rgba(255,255,255,0.88)}
+
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .gallery-item{border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(66,43,12,0.12);background:#fff;position:relative;cursor:pointer}
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4){transform:translateY(26px)}
+    .gallery-item img{height:340px;width:100%;object-fit:cover;transition:transform .8s ease}
+    .gallery-item:hover img{transform:scale(1.08)}
+
+    .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .blog-card{background:white;border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:0 16px 40px rgba(74,50,15,0.08);transition:.25s ease}
+    .blog-card:hover{transform:translateY(-5px)}
+    .blog-date{font-size:14px;color:var(--gold-deep);font-weight:700}
+    .blog-card h5{font-size:24px;line-height:1.35;margin-top:12px}
+    .blog-card p{margin-top:12px;color:var(--muted);line-height:1.85}
+    .blog-card a{display:inline-block;margin-top:18px;font-weight:700;color:var(--gold-deep)}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .map-card{min-height:360px;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,#2d231b,#453225);color:white;border-radius:30px;padding:30px;box-shadow:0 22px 56px rgba(52,34,16,0.22)}
+    .contact-list{margin-top:24px;display:grid;gap:18px}
+    .contact-item strong{display:block;font-size:16px;margin-bottom:5px}
+    .contact-item span{color:var(--muted);line-height:1.8}
+
+    footer{padding:28px 0;border-top:1px solid var(--line);background:rgba(255,255,255,0.78);backdrop-filter:blur(14px)}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+    .footer-title{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .footer-copy{color:var(--muted);font-size:14px}
+
+    .reveal{opacity:0;transform:translateY(26px);transition:all .8s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+
+    @keyframes bannerFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes bannerFade{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
+    @keyframes bannerFadeUp{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
+
+    @media (max-width: 1100px){
+      .nav-desktop{display:none}
+      .menu-btn{display:grid;place-items:center}
+      .mobile-panel.open{display:block}
+      .hero-grid,.grid-2,.split-grid,.contact-grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .timeline,.gallery-grid,.event-grid,.blog-grid{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width: 760px){
+      .brand-text h1{font-size:16px;letter-spacing:.05em}
+      .brand-text p{font-size:11px}
+      .logo{width:52px;height:52px;border-radius:18px;font-size:24px}
+      .hero{padding:18px 0 50px}
+      .slider{min-height:460px;border-radius:28px}
+      .hero-card-text{padding:24px}
+      .hero-note,.hero p,.section-title p,.card p,.feature-card p,.blog-card p{line-height:1.8}
+      .stats,.feature-grid,.timeline,.event-grid,.mini-grid,.gallery-grid,.blog-grid{grid-template-columns:1fr}
+      .gallery-item:nth-child(1), .gallery-item:nth-child(4){transform:none}
+      section{padding:74px 0}
+      .card,.offer-card,.blog-card,.event-card,.feature-card{padding:22px}
+      .navbar{min-height:76px}
+      .topbar-inner{gap:10px}
+      .topbar-left,.topbar-right{gap:10px}
+      #timeline .card{grid-template-columns:1fr !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <div class="mini-item">📞 <span data-i18n="phoneTop">+94 55 123 4567</span></div>
+        <div class="mini-item">✉️ <span data-i18n="emailTop">info@sumangalaramaya.lk</span></div>
+        <div class="mini-item">📍 <span data-i18n="locationTop">Kalapugama, Sri Lanka</span></div>
+      </div>
+      <div class="topbar-right">
+        <div class="mini-item">🌐 <span data-i18n="langTop">Sinhala / English</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="navbar-wrap">
+    <div class="container navbar">
+      <a href="#home" class="brand">
+        <div class="logo">☸️</div>
+        <div class="brand-text">
+          <h1 data-i18n="brandTitle">SRI SUMANGALARAMAYA</h1>
+          <p data-i18n="brandSub">KALAPUGAMA • Responsive Bilingual Temple Website</p>
+        </div>
+      </a>
+
+      <nav class="nav-desktop">
+        <a class="nav-link" href="#about" data-i18n="navAbout">About</a>
+        <a class="nav-link" href="#history" data-i18n="navHistory">History</a>
+        <a class="nav-link" href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a class="nav-link" href="#events" data-i18n="navEvents">Events</a>
+        <a class="nav-link" href="#blog" data-i18n="navBlog">Blog</a>
+        <a class="nav-link" href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="actions">
+        <button class="lang-btn" id="langToggle">සිංහල</button>
+        <button class="outline-btn" id="themeGlowBtn" style="padding:12px 18px;background:linear-gradient(135deg,#fff7e8,#ffe1af);border:1px solid rgba(198,146,45,0.18);color:#6f4a17">Temple Mode</button>
+        <button class="menu-btn" id="menuBtn">☰</button>
+      </div>
+    </div>
+
+    <div class="container mobile-panel" id="mobilePanel">
+      <div class="mobile-inner">
+        <a class="mobile-link" href="#about" data-i18n="navAbout">About</a>
+        <a class="mobile-link" href="#history" data-i18n="navHistory">History</a>
+        <a class="mobile-link" href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a class="mobile-link" href="#events" data-i18n="navEvents">Events</a>
+        <a class="mobile-link" href="#blog" data-i18n="navBlog">Blog</a>
+        <a class="mobile-link" href="#contact" data-i18n="navContact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero" id="home">
+    <div class="container" style="padding-top:14px;padding-bottom:16px">
+      <div class="reveal" style="position:relative;min-height:300px;border-radius:34px;overflow:hidden;border:1px solid rgba(255,255,255,0.75);box-shadow:0 28px 70px rgba(70,46,13,0.14)">
+        <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1800&q=80" alt="Temple banner" style="width:100%;height:300px;object-fit:cover;display:block">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,0.14),rgba(20,12,6,0.58))"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px">
+          <div>
+            <div id="bannerTempleName" style="font-size:clamp(30px,5vw,66px);font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:white;text-shadow:0 10px 28px rgba(0,0,0,0.28);animation:bannerFloat 4s ease-in-out infinite, bannerFade 1.4s ease">SRI SUMANGALARAMAYA</div>
+            <div id="bannerTemplePlace" style="margin-top:10px;font-size:clamp(15px,2vw,22px);letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,0.92);animation:bannerFadeUp 1.8s ease">KALAPUGAMA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="badge">✨ <span data-i18n="heroBadge">Creative temple website for mobile and desktop</span></div>
+        <h2 id="heroTitle"></h2>
+        <p id="heroText"></p>
+        <div class="hero-actions">
+          <a href="#about" class="cta-btn" data-i18n="heroBtn1">Explore Temple</a>
+          <a href="#gallery" class="outline-btn" data-i18n="heroBtn2">View Gallery</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>2500+</strong><span data-i18n="stat1">Years of Buddhist heritage</span></div>
+          <div class="stat"><strong>100+</strong><span data-i18n="stat2">Community spiritual programs</span></div>
+          <div class="stat"><strong>12</strong><span data-i18n="stat3">Monthly special observances</span></div>
+          <div class="stat"><strong>365</strong><span data-i18n="stat4">Days of service and blessings</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="glow"></div>
+        <div class="slider">
+          <button id="muteVideoBtn" aria-label="Toggle video" style="position:absolute;top:18px;right:18px;z-index:4;border:none;background:rgba(255,255,255,0.16);backdrop-filter:blur(10px);color:white;padding:10px 14px;border-radius:999px;cursor:pointer">▶ Video</button>
+          <div class="slide active"><img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=1600&q=80" alt="Temple slide 1"></div>
+          <div class="slide"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80" alt="Temple slide 2"></div>
+          <div class="slide"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80" alt="Temple slide 3"></div>
+          <div id="heroVideoLayer" style="position:absolute;inset:0;display:none;z-index:1;background:#000">
+            <iframe id="heroVideo" width="100%" height="100%" src="" title="Temple video" style="border:0;width:100%;height:100%" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="overlay"></div>
+          <div class="hero-card-text">
+            <div class="hero-tag" data-i18n="heroTag">Sacred • Serene • Modern</div>
+            <div class="hero-name">SRI SUMANGALARAMAYA</div>
+            <div class="hero-place">KALAPUGAMA</div>
+            <div class="hero-note" data-i18n="heroNote">A creative and responsive temple website designed beautifully for both computer and mobile devices.</div>
+          </div>
+        </div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="eyebrow">✦ <span data-i18n="aboutEyebrow">About the Temple</span></div>
+        <h3 data-i18n="aboutTitle">Designed for devotion, heritage, and community</h3>
+        <p data-i18n="aboutText">This website concept combines modern design, peaceful Buddhist identity, and bilingual content for devotees, visitors, and the local community.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <h4 data-i18n="aboutCardTitle">Why this website is special</h4>
+          <p data-i18n="aboutCardText1">This design uses a premium hero section, soft spiritual colors, smooth animations, and a calm visual atmosphere suitable for a Buddhist temple.</p>
+          <br>
+          <p data-i18n="aboutCardText2">It is made to work beautifully on phones, tablets, laptops, and desktop computers while supporting Sinhala and English language switching.</p>
+          <br>
+          <p data-i18n="aboutCardText3">You can later add real temple photos, monk details, history, event lists, blog posts, donation features, and Google Maps.</p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card reveal"><div class="icon-box">📜</div><h5 data-i18n="feature1Title">Temple Overview</h5><p data-i18n="feature1Text">Introduce the temple, its purpose, religious value, and welcome message for devotees.</p></div>
+          <div class="feature-card reveal"><div class="icon-box">🪷</div><h5 data-i18n="feature2Title">Viharadhipathi Thero</h5><p data-i18n="feature2Text">Show the chief incumbent monk’s message, service, and religious guidance beautifully.</p></div>
+          <div class="feature-card reveal"><div class="icon-box">🏮</div><h5 data-i18n="feature3Title">Daham Pasala</h5><p data-i18n="feature3Text">Share information about dhamma school programs, children’s learning, and special activities.</p></div>
+          <div class="feature-card reveal"><div class="icon-box">🎉</div><h5 data-i18n="feature4Title">Annual Perahera</h5><p data-i18n="feature4Text">Present sacred processions, annual celebrations, and cultural moments with strong visuals.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-section" id="history">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="eyebrow">✦ <span data-i18n="historyEyebrow">Temple Heritage</span></div>
+        <h3 data-i18n="historyTitle">Tell the sacred story of Sri Sumangalaramaya</h3>
+        <p data-i18n="historyText">Use this section for the real history of the temple, important milestones, revival periods, and the spiritual journey of Kalapugama Sri Sumangalaramaya.</p>
+      </div>
+      <div class="timeline">
+        <div class="card reveal"><h4 data-i18n="historyCard1Title">Origins</h4><p data-i18n="historyCard1Text">Present the foundation story, sacred background, and early development of the temple in a respectful timeline.</p></div>
+        <div class="card reveal"><h4 data-i18n="historyCard2Title">Growth</h4><p data-i18n="historyCard2Text">Highlight development periods, community support, restorations, and religious activities over time.</p></div>
+        <div class="card reveal"><h4 data-i18n="historyCard3Title">Living Heritage</h4><p data-i18n="historyCard3Text">Show how the temple continues to guide society through dhamma, education, charity, and culture.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="eyebrow">✦ <span data-i18n="eventsEyebrow">Programs & Events</span></div>
+        <h3 data-i18n="eventsTitle">Daily worship and special observances</h3>
+        <p data-i18n="eventsText">Keep devotees informed with regular pooja times, poya day programs, dhamma sermons, and annual temple events.</p>
+      </div>
+      <div class="event-grid">
+        <div class="event-card reveal"><div class="event-time"><span>🕕</span><span data-i18n="eventTime1">6:00 AM</span></div><h5 data-i18n="eventTitle1">Morning Bodhi Pooja</h5><p data-i18n="eventText1">A peaceful daily offering and blessing program for devotees.</p></div>
+        <div class="event-card reveal"><div class="event-time"><span>🕡</span><span data-i18n="eventTime2">6:30 PM</span></div><h5 data-i18n="eventTitle2">Evening Seth Pirith</h5><p data-i18n="eventText2">A calm spiritual gathering for protection, merit, and peace.</p></div>
+        <div class="event-card reveal"><div class="event-time"><span>📚</span><span data-i18n="eventTime3">Sunday 8:00 AM</span></div><h5 data-i18n="eventTitle3">Daham Pasala</h5><p data-i18n="eventText3">Guiding children with Buddhist values, discipline, and education.</p></div>
+        <div class="event-card reveal"><div class="event-time"><span>🌕</span><span data-i18n="eventTime4">Poya Day</span></div><h5 data-i18n="eventTitle4">Sil Program</h5><p data-i18n="eventText4">Meditation, sermons, observance, and merit-making with the community.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container split-grid">
+      <div class="card reveal">
+        <div class="eyebrow">📅 <span data-i18n="calendarEyebrow">Poya Calendar Preview</span></div>
+        <h4 style="margin-top:16px" data-i18n="calendarTitle">Upcoming sacred dates</h4>
+        <p style="margin-top:12px" data-i18n="calendarText">This area can later be connected to real Sri Lankan poya dates, temple activities, and special notices.</p>
+        <div class="mini-grid">
+          <div class="cell"><strong data-i18n="poyaDate1">April 12</strong><h6 data-i18n="poyaTitle1">Bak Full Moon Poya</h6><p data-i18n="poyaText1">Sil, meditation, and dana program.</p></div>
+          <div class="cell"><strong data-i18n="poyaDate2">May 11</strong><h6 data-i18n="poyaTitle2">Vesak Full Moon Poya</h6><p data-i18n="poyaText2">Lanterns, sermons, and dansala activities.</p></div>
+          <div class="cell"><strong data-i18n="poyaDate3">June 9</strong><h6 data-i18n="poyaTitle3">Poson Full Moon Poya</h6><p data-i18n="poyaText3">Dhamma school and religious observance.</p></div>
+        </div>
+      </div>
+      <div class="offer-card reveal">
+        <div class="icon-box">🤍</div>
+        <h4 data-i18n="offerTitle">Dana & Offerings</h4>
+        <p style="margin-top:12px" data-i18n="offerText">This section can later include dana booking, special pooja requests, donation information, and temple service inquiries.</p>
+        <a href="#contact" class="outline-btn" style="display:inline-block;margin-top:20px;background:white;color:#8b4b0f" data-i18n="offerBtn">Contact Temple</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="eyebrow">✦ <span data-i18n="timelineEyebrow">Temple Timeline</span></div>
+        <h3 data-i18n="timelineTitle">A visual journey through sacred history</h3>
+        <p data-i18n="timelineText">This timeline can be filled with the temple’s real milestones, renovations, chief monks, annual traditions, and major community events.</p>
+      </div>
+      <div style="display:grid;gap:18px;max-width:950px;margin:auto">
+        <div class="card reveal" style="display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:start"><div style="font-size:28px;font-weight:800;color:var(--gold-deep)">1950</div><div><h4 data-i18n="time1Title">Founding Era</h4><p data-i18n="time1Text">Add the early beginnings of Sri Sumangalaramaya and the first phase of the temple’s spiritual service.</p></div></div>
+        <div class="card reveal" style="display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:start"><div style="font-size:28px;font-weight:800;color:var(--gold-deep)">1985</div><div><h4 data-i18n="time2Title">Development Period</h4><p data-i18n="time2Text">Show expansion work, community involvement, and major temple improvements carried out over time.</p></div></div>
+        <div class="card reveal" style="display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:start"><div style="font-size:28px;font-weight:800;color:var(--gold-deep)">2026</div><div><h4 data-i18n="time3Title">Modern Digital Chapter</h4><p data-i18n="time3Text">Present the temple’s new digital identity, community outreach, and future spiritual initiatives.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="eyebrow">✦ <span data-i18n="galleryEyebrow">Visual Gallery</span></div>
+        <h3 data-i18n="galleryTitle">Beautiful temple moments and sacred spaces</h3>
+        <p data-i18n="galleryText">Replace these sample images with real photos of Sri Sumangalaramaya, temple events, architecture, monks, and the local community.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal" data-full="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=80"><img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80" alt="Gallery 1"></div>
+        <div class="gallery-item reveal" data-full="https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?auto=format&fit=crop&w=1600&q=80"><img src="https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?auto=format&fit=crop&w=1200&q=80" alt="Gallery 2"></div>
+        <div class="gallery-item reveal" data-full="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1600&q=80"><img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1200&q=80" alt="Gallery 3"></div>
+        <div class="gallery-item reveal" data-full="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80" alt="Gallery 4"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="announcements">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="eyebrow">✦ <span data-i18n="noticeEyebrow">Temple Notices</span></div>
+        <h3 data-i18n="noticeTitle">Special announcements and religious updates</h3>
+        <p data-i18n="noticeText">Use this area for poya day notices, almsgiving updates, community messages, and important temple announcements.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card reveal">
+          <h4 data-i18n="noticeCard1Title">This Week at the Temple</h4>
+          <p data-i18n="noticeCard1Text">Show weekly worship programs, sermon times, volunteer updates, and special observance reminders here.</p>
+          <div style="display:grid;gap:12px;margin-top:18px">
+            <div class="stat" style="padding:18px"><strong style="font-size:18px" data-i18n="noticeItem1Title">Poya Day Program</strong><span data-i18n="noticeItem1Text">Sil campaign, meditation, and dhamma sermon details.</span></div>
+            <div class="stat" style="padding:18px"><strong style="font-size:18px" data-i18n="noticeItem2Title">Volunteer Notice</strong><span data-i18n="noticeItem2Text">Temple cleaning and decoration support this weekend.</span></div>
+            <div class="stat" style="padding:18px"><strong style="font-size:18px" data-i18n="noticeItem3Title">Special Bana</strong><span data-i18n="noticeItem3Text">Evening sermon and blessings for the village community.</span></div>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h4 data-i18n="peraheraTitle">Mihindu / Perahera Showcase</h4>
+          <p data-i18n="peraheraText">Create a special area for annual processions, perahera highlights, sacred traditions, and major village celebrations.</p>
+          <div style="margin-top:18px;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(81,52,16,0.12)">
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=80" alt="Perahera preview" style="width:100%;height:290px;object-fit:cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog" style="background:rgba(255,255,255,0.48)">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="eyebrow">✦ <span data-i18n="blogEyebrow">Articles & Updates</span></div>
+        <h3 data-i18n="blogTitle">Share dhamma, notices, and temple news</h3>
+        <p data-i18n="blogText">Use this section for posts about religious activities, announcements, education, and temple life.</p>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card reveal"><div class="blog-date" data-i18n="blogDate1">March 2026</div><h5 data-i18n="blogTitle1">Why a temple website matters today</h5><p data-i18n="blogText1">A temple website becomes a digital gateway for devotees, education, culture, and service.</p><a href="#" data-i18n="readMore">Read more</a></div>
+        <div class="blog-card reveal"><div class="blog-date" data-i18n="blogDate2">March 2026</div><h5 data-i18n="blogTitle2">Sharing temple history beautifully online</h5><p data-i18n="blogText2">Tell your sacred story with visuals, timelines, and meaningful information sections.</p><a href="#" data-i18n="readMore">Read more</a></div>
+        <div class="blog-card reveal"><div class="blog-date" data-i18n="blogDate3">March 2026</div><h5 data-i18n="blogTitle3">Helping devotees connect more easily</h5><p data-i18n="blogText3">From event times to contact details, a clean website improves the devotee experience.</p><a href="#" data-i18n="readMore">Read more</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="admin-preview">
+    <div class="container">
+      <div class="section-title reveal">
+        <div class="eyebrow">✦ <span data-i18n="adminEyebrow">Admin Preview</span></div>
+        <h3 data-i18n="adminTitle">A future admin panel can manage content easily</h3>
+        <p data-i18n="adminText">Later, this site can be expanded so temple admins can update events, blogs, announcements, and gallery items without editing code.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card reveal">
+          <h4 data-i18n="adminCard1Title">Quick Dashboard</h4>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+            <div class="stat" style="padding:18px"><strong style="font-size:22px">12</strong><span data-i18n="dash1">Events</span></div>
+            <div class="stat" style="padding:18px"><strong style="font-size:22px">24</strong><span data-i18n="dash2">Gallery</span></div>
+            <div class="stat" style="padding:18px"><strong style="font-size:22px">08</strong><span data-i18n="dash3">Blogs</span></div>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h4 data-i18n="adminCard2Title">Content Actions</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px">
+            <button class="outline-btn" data-i18n="act1">Add Event</button>
+            <button class="outline-btn" data-i18n="act2">Upload Photo</button>
+            <button class="outline-btn" data-i18n="act3">Write Blog</button>
+            <button class="outline-btn" data-i18n="act4">Post Notice</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact-grid">
+      <div class="card reveal">
+        <div class="eyebrow">📍 <span data-i18n="contactEyebrow">Visit the Temple</span></div>
+        <h4 style="margin-top:16px" data-i18n="contactTitle">Contact & Location</h4>
+        <div class="contact-list">
+          <div class="contact-item"><strong data-i18n="contactLabel1">Temple Name</strong><span data-i18n="contactValue1">Sri Sumangalaramaya, Kalapugama</span></div>
+          <div class="contact-item"><strong data-i18n="contactLabel2">Telephone</strong><span data-i18n="contactValue2">+94 55 123 4567</span></div>
+          <div class="contact-item"><strong data-i18n="contactLabel3">Email</strong><span data-i18n="contactValue3">info@sumangalaramaya.lk</span></div>
+          <div class="contact-item"><strong data-i18n="contactLabel4">Opening Hours</strong><span data-i18n="contactValue4">Daily: 5:30 AM – 9:00 PM</span></div>
+        </div>
+      </div>
+      <div class="map-card reveal"><div><div style="font-size:48px">🗺️</div><h4 style="margin-top:16px" data-i18n="mapTitle">Google Map Integration</h4><p style="margin-top:12px;line-height:1.9;color:rgba(255,255,255,0.82)" data-i18n="mapText">You can later embed the real Google Map location of Sri Sumangalaramaya here.</p></div></div>
+    </div>
+  </section>
+
+  <div id="galleryModal" style="position:fixed;inset:0;background:rgba(11,8,6,0.82);display:none;align-items:center;justify-content:center;z-index:5000;padding:24px">
+    <button id="closeGalleryModal" style="position:absolute;top:22px;right:22px;border:none;background:rgba(255,255,255,0.16);color:white;font-size:28px;width:48px;height:48px;border-radius:16px;cursor:pointer">×</button>
+    <img id="galleryModalImg" src="" alt="Gallery full" style="max-width:min(1100px,100%);max-height:88vh;border-radius:24px;box-shadow:0 28px 70px rgba(0,0,0,0.35)">
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-title">SRI SUMANGALARAMAYA</div>
+        <div class="footer-copy" data-i18n="footerText">Responsive bilingual temple website concept for Kalapugama.</div>
+      </div>
+      <div class="footer-copy">© 2026 Sri Sumangalaramaya, Kalapugama</div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        phoneTop: "+94 55 123 4567",
+        emailTop: "info@sumangalaramaya.lk",
+        locationTop: "Kalapugama, Sri Lanka",
+        langTop: "Sinhala / English",
+        brandTitle: "SRI SUMANGALARAMAYA",
+        brandSub: "KALAPUGAMA • Responsive Bilingual Temple Website",
+        navAbout: "About",
+        navHistory: "History",
+        navGallery: "Gallery",
+        navEvents: "Events",
+        navBlog: "Blog",
+        navContact: "Contact",
+        heroBadge: "Creative temple website for mobile and desktop",
+        heroBtn1: "Explore Temple",
+        heroBtn2: "View Gallery",
+        heroTag: "Sacred • Serene • Modern",
+        heroNote: "A creative and responsive temple website designed beautifully for both computer and mobile devices.",
+        stat1: "Years of Buddhist heritage",
+        stat2: "Community spiritual programs",
+        stat3: "Monthly special observances",
+        stat4: "Days of service and blessings",
+        aboutEyebrow: "About the Temple",
+        aboutTitle: "Designed for devotion, heritage, and community",
+        aboutText: "This website concept combines modern design, peaceful Buddhist identity, and bilingual content for devotees, visitors, and the local community.",
+        aboutCardTitle: "Why this website is special",
+        aboutCardText1: "This design uses a premium hero section, soft spiritual colors, smooth animations, and a calm visual atmosphere suitable for a Buddhist temple.",
+        aboutCardText2: "It is made to work beautifully on phones, tablets, laptops, and desktop computers while supporting Sinhala and English language switching.",
+        aboutCardText3: "You can later add real temple photos, monk details, history, event lists, blog posts, donation features, and Google Maps.",
+        feature1Title: "Temple Overview",
+        feature1Text: "Introduce the temple, its purpose, religious value, and welcome message for devotees.",
+        feature2Title: "Viharadhipathi Thero",
+        feature2Text: "Show the chief incumbent monk’s message, service, and religious guidance beautifully.",
+        feature3Title: "Daham Pasala",
+        feature3Text: "Share information about dhamma school programs, children’s learning, and special activities.",
+        feature4Title: "Annual Perahera",
+        feature4Text: "Present sacred processions, annual celebrations, and cultural moments with strong visuals.",
+        historyEyebrow: "Temple Heritage",
+        historyTitle: "Tell the sacred story of Sri Sumangalaramaya",
+        historyText: "Use this section for the real history of the temple, important milestones, revival periods, and the spiritual journey of Kalapugama Sri Sumangalaramaya.",
+        historyCard1Title: "Origins",
+        historyCard1Text: "Present the foundation story, sacred background, and early development of the temple in a respectful timeline.",
+        historyCard2Title: "Growth",
+        historyCard2Text: "Highlight development periods, community support, restorations, and religious activities over time.",
+        historyCard3Title: "Living Heritage",
+        historyCard3Text: "Show how the temple continues to guide society through dhamma, education, charity, and culture.",
+        eventsEyebrow: "Programs & Events",
+        eventsTitle: "Daily worship and special observances",
+        eventsText: "Keep devotees informed with regular pooja times, poya day programs, dhamma sermons, and annual temple events.",
+        eventTime1: "6:00 AM",
+        eventTitle1: "Morning Bodhi Pooja",
+        eventText1: "A peaceful daily offering and blessing program for devotees.",
+        eventTime2: "6:30 PM",
+        eventTitle2: "Evening Seth Pirith",
+        eventText2: "A calm spiritual gathering for protection, merit, and peace.",
+        eventTime3: "Sunday 8:00 AM",
+        eventTitle3: "Daham Pasala",
+        eventText3: "Guiding children with Buddhist values, discipline, and education.",
+        eventTime4: "Poya Day",
+        eventTitle4: "Sil Program",
+        eventText4: "Meditation, sermons, observance, and merit-making with the community.",
+        calendarEyebrow: "Poya Calendar Preview",
+        calendarTitle: "Upcoming sacred dates",
+        calendarText: "This area can later be connected to real Sri Lankan poya dates, temple activities, and special notices.",
+        poyaDate1: "April 12",
+        poyaTitle1: "Bak Full Moon Poya",
+        poyaText1: "Sil, meditation, and dana program.",
+        poyaDate2: "May 11",
+        poyaTitle2: "Vesak Full Moon Poya",
+        poyaText2: "Lanterns, sermons, and dansala activities.",
+        poyaDate3: "June 9",
+        poyaTitle3: "Poson Full Moon Poya",
+        poyaText3: "Dhamma school and religious observance.",
+        offerTitle: "Dana & Offerings",
+        offerText: "This section can later include dana booking, special pooja requests, donation information, and temple service inquiries.",
+        offerBtn: "Contact Temple",
+        timelineEyebrow: "Temple Timeline",
+        timelineTitle: "A visual journey through sacred history",
+        timelineText: "This timeline can be filled with the temple’s real milestones, renovations, chief monks, annual traditions, and major community events.",
+        time1Title: "Founding Era",
+        time1Text: "Add the early beginnings of Sri Sumangalaramaya and the first phase of the temple’s spiritual service.",
+        time2Title: "Development Period",
+        time2Text: "Show expansion work, community involvement, and major temple improvements carried out over time.",
+        time3Title: "Modern Digital Chapter",
+        time3Text: "Present the temple’s new digital identity, community outreach, and future spiritual initiatives.",
+        galleryEyebrow: "Visual Gallery",
+        galleryTitle: "Beautiful temple moments and sacred spaces",
+        galleryText: "Replace these sample images with real photos of Sri Sumangalaramaya, temple events, architecture, monks, and the local community.",
+        noticeEyebrow: "Temple Notices",
+        noticeTitle: "Special announcements and religious updates",
+        noticeText: "Use this area for poya day notices, almsgiving updates, community messages, and important temple announcements.",
+        noticeCard1Title: "This Week at the Temple",
+        noticeCard1Text: "Show weekly worship programs, sermon times, volunteer updates, and special observance reminders here.",
+        noticeItem1Title: "Poya Day Program",
+        noticeItem1Text: "Sil campaign, meditation, and dhamma sermon details.",
+        noticeItem2Title: "Volunteer Notice",
+        noticeItem2Text: "Temple cleaning and decoration support this weekend.",
+        noticeItem3Title: "Special Bana",
+        noticeItem3Text: "Evening sermon and blessings for the village community.",
+        peraheraTitle: "Mihindu / Perahera Showcase",
+        peraheraText: "Create a special area for annual processions, perahera highlights, sacred traditions, and major village celebrations.",
+        blogEyebrow: "Articles & Updates",
+        blogTitle: "Share dhamma, notices, and temple news",
+        blogText: "Use this section for posts about religious activities, announcements, education, and temple life.",
+        blogDate1: "March 2026",
+        blogTitle1: "Why a temple website matters today",
+        blogText1: "A temple website becomes a digital gateway for devotees, education, culture, and service.",
+        blogDate2: "March 2026",
+        blogTitle2: "Sharing temple history beautifully online",
+        blogText2: "Tell your sacred story with visuals, timelines, and meaningful information sections.",
+        blogDate3: "March 2026",
+        blogTitle3: "Helping devotees connect more easily",
+        blogText3: "From event times to contact details, a clean website improves the devotee experience.",
+        readMore: "Read more",
+        adminEyebrow: "Admin Preview",
+        adminTitle: "A future admin panel can manage content easily",
+        adminText: "Later, this site can be expanded so temple admins can update events, blogs, announcements, and gallery items without editing code.",
+        adminCard1Title: "Quick Dashboard",
+        adminCard2Title: "Content Actions",
+        dash1: "Events",
+        dash2: "Gallery",
+        dash3: "Blogs",
+        act1: "Add Event",
+        act2: "Upload Photo",
+        act3: "Write Blog",
+        act4: "Post Notice",
+        contactEyebrow: "Visit the Temple",
+        contactTitle: "Contact & Location",
+        contactLabel1: "Temple Name",
+        contactValue1: "Sri Sumangalaramaya, Kalapugama",
+        contactLabel2: "Telephone",
+        contactValue2: "+94 55 123 4567",
+        contactLabel3: "Email",
+        contactValue3: "info@sumangalaramaya.lk",
+        contactLabel4: "Opening Hours",
+        contactValue4: "Daily: 5:30 AM – 9:00 PM",
+        mapTitle: "Google Map Integration",
+        mapText: "You can later embed the real Google Map location of Sri Sumangalaramaya here.",
+        footerText: "Responsive bilingual temple website concept for Kalapugama."
+      },
+      si: {
+        phoneTop: "+94 55 123 4567",
+        emailTop: "info@sumangalaramaya.lk",
+        locationTop: "කලාපුගම, ශ්‍රී ලංකාව",
+        langTop: "සිංහල / ඉංග්‍රීසි",
+        brandTitle: "ශ්‍රී සුමංගලාරාමය",
+        brandSub: "කලාපුගම • ප්‍රතිචාරශීලී භාෂා දෙකේ වෙබ් අඩවිය",
+        navAbout: "අප ගැන",
+        navHistory: "ඉතිහාසය",
+        navGallery: "ගැලරිය",
+        navEvents: "උත්සව",
+        navBlog: "ලිපි",
+        navContact: "සම්බන්ධ වන්න",
+        heroBadge: "ජංගම සහ පරිගණක දෙකටම ගැළපෙන creative temple website",
+        heroBtn1: "පන්සල බලන්න",
+        heroBtn2: "ගැලරිය බලන්න",
+        heroTag: "පූජනීය • ශාන්ත • නවීන",
+        heroNote: "පරිගණක සහ ජංගම උපාංග දෙකටම අලංකාරව ගැළපෙන නිර්මාණශීලී හා ප්‍රතිචාරශීලී පන්සල් වෙබ් අඩවියකි.",
+        stat1: "බෞද්ධ උරුමයේ අවුරුදු",
+        stat2: "ආධ්‍යාත්මික වැඩසටහන්",
+        stat3: "මාසික විශේෂ පිංකම්",
+        stat4: "සේවය සහ ආශිර්වාදයේ දින",
+        aboutEyebrow: "පන්සල පිළිබඳව",
+        aboutTitle: "භක්තිය, උරුමය සහ ප්‍රජාව සඳහා නිර්මාණය කර ඇත",
+        aboutText: "මෙම වෙබ් අඩවි සැලසුම නවීන design, ශාන්ත බෞද්ධ හැඟීම, සහ භාෂා දෙකෙන්ම අන්තර්ගතය එකට ගෙන එයි.",
+        aboutCardTitle: "මෙම වෙබ් අඩවිය විශේෂ වන්නේ ඇයි",
+        aboutCardText1: "මෙහි premium hero section එකක්, මෘදු ආධ්‍යාත්මික වර්ණ, සුමට animation සහ පන්සලකට ගැළපෙන ශාන්ත දර්ශනමය පෙනුමක් ඇත.",
+        aboutCardText2: "මෙය mobile, tablet, laptop සහ desktop සියල්ලටම හොඳින් ගැළපෙන අතර සිංහල සහ ඉංග්‍රීසි මාරු කිරීමේ පහසුකම ඇත.",
+        aboutCardText3: "ඉදිරියේදී පන්සලේ සැබෑ ඡායාරූප, ස්වාමීන් වහන්සේලාගේ විස්තර, ඉතිහාසය, උත්සව ලැයිස්තු, blog ලිපි, donations සහ Google Maps එකතු කළ හැක.",
+        feature1Title: "පන්සල පිළිබඳ හැඳින්වීම",
+        feature1Text: "පන්සල, එහි අරමුණ, ආගමික වැදගත්කම සහ බැතිමතුන් සඳහා පිළිගැනීම හඳුන්වා දෙන්න.",
+        feature2Title: "විහාරාධිපති හිමි",
+        feature2Text: "විහාරාධිපති ස්වාමීන් වහන්සේගේ පණිවිඩය, සේවාව සහ ආගමික මඟපෙන්වීම අලංකාරව පෙන්වන්න.",
+        feature3Title: "ධර්ම පාසල",
+        feature3Text: "ධර්ම පාසල් වැඩසටහන්, දරුවන්ගේ අධ්‍යාපනය සහ විශේෂ ක්‍රියාකාරකම් පිළිබඳ තොරතුරු සපයන්න.",
+        feature4Title: "වාර්ෂික පෙරහැර",
+        feature4Text: "පූජනීය පෙරහැර, වාර්ෂික උත්සව සහ සංස්කෘතික අවස්ථා ශක්තිමත් දර්ශන සමඟ ඉදිරිපත් කරන්න.",
+        historyEyebrow: "පන්සලේ උරුමය",
+        historyTitle: "ශ්‍රී සුමංගලාරාමයේ පූජනීය කතාව පෙන්වන්න",
+        historyText: "මෙම කොටසෙහි පන්සලේ සැබෑ ඉතිහාසය, වැදගත් සිදුවීම්, සංවර්ධන අදියර සහ ආධ්‍යාත්මික ගමන ඇතුළත් කළ හැක.",
+        historyCard1Title: "ආරම්භය",
+        historyCard1Text: "පන්සලේ ආරම්භක කතාව, පූජනීය පසුබිම සහ මුල් සංවර්ධනය ගෞරවයෙන් පෙන්වන්න.",
+        historyCard2Title: "වර්ධනය",
+        historyCard2Text: "සංවර්ධන කාලය, ජනතා සහාය, ප්‍රතිසංස්කරණ සහ ආගමික ක්‍රියාකාරකම් අවධි අවධියෙන් පෙන්වන්න.",
+        historyCard3Title: "ජීවමාන උරුමය",
+        historyCard3Text: "ධර්මය, අධ්‍යාපනය, දානය සහ සංස්කෘතිය හරහා පන්සල අදටත් සමාජයට මඟ පෙන්වන ආකාරය පෙන්වන්න.",
+        eventsEyebrow: "වැඩසටහන් සහ උත්සව",
+        eventsTitle: "දෛනික වන්දනා සහ විශේෂ පිංකම්",
+        eventsText: "පූජා වේලාවන්, පෝය දින වැඩසටහන්, ධර්ම දේශනා සහ වාර්ෂික උත්සව පිළිබඳ තොරතුරු බැතිමතුන්ට ලබා දෙන්න.",
+        eventTime1: "පෙ.ව. 6:00",
+        eventTitle1: "ප්‍රභාත බෝධි පූජාව",
+        eventText1: "බැතිමතුන් සඳහා දෛනික පූජා සහ ආශිර්වාද වැඩසටහනකි.",
+        eventTime2: "ප.ව. 6:30",
+        eventTitle2: "සැත් පිරිත්",
+        eventText2: "ආරක්ෂාව, පින් සහ ශාන්තිය සඳහා ආධ්‍යාත්මික එකතුවකි.",
+        eventTime3: "ඉරිදා පෙ.ව. 8:00",
+        eventTitle3: "ධර්ම පාසල",
+        eventText3: "දරුවන්ට බෞද්ධ වටිනාකම්, විනය සහ අධ්‍යාපනය ලබාදෙයි.",
+        eventTime4: "පෝය දිනය",
+        eventTitle4: "සිල් වැඩසටහන",
+        eventText4: "භාවනා, ධර්ම දේශනා, සිල් සමාදන් වීම සහ පින්කම්.",
+        calendarEyebrow: "පෝය දින පෙරදසුන",
+        calendarTitle: "ඉදිරි පූජනීය දින",
+        calendarText: "මෙම කොටස පසුව සැබෑ ශ්‍රී ලංකා පෝය දින, උත්සව සහ විශේෂ දැනුම්දීම් සමඟ සම්බන්ධ කළ හැක.",
+        poyaDate1: "අප්‍රේල් 12",
+        poyaTitle1: "බක් පොහොය",
+        poyaText1: "සිල්, භාවනා සහ දාන වැඩසටහන.",
+        poyaDate2: "මැයි 11",
+        poyaTitle2: "වෙසක් පොහොය",
+        poyaText2: "වෙසක් කූඩු, දේශනා සහ දන්සැල් ක්‍රියාකාරකම්.",
+        poyaDate3: "ජූනි 9",
+        poyaTitle3: "පොසොන් පොහොය",
+        poyaText3: "ධර්ම පාසල් සහ ආගමික වැඩසටහන්.",
+        offerTitle: "දාන සහ පූජා",
+        offerText: "පසුව මෙහි දාන වෙන්කිරීම්, විශේෂ පූජා ඉල්ලීම්, donations සහ සේවා සම්බන්ධ තොරතුරු එක් කළ හැක.",
+        offerBtn: "පන්සල අමතන්න",
+        timelineEyebrow: "පන්සල් කාලරේඛාව",
+        timelineTitle: "පූජනීය ඉතිහාසයේ දෘශ්‍ය ගමනක්",
+        timelineText: "මෙම timeline එක පන්සලේ සැබෑ ඉතිහාස අවස්ථා, ප්‍රතිසංස්කරණ, ප්‍රධාන ස්වාමීන් වහන්සේලා සහ ප්‍රධාන උත්සව වලින් පිරවිය හැක.",
+        time1Title: "ආරම්භක යුගය",
+        time1Text: "ශ්‍රී සුමංගලාරාමයේ මුල් ආරම්භය සහ පළමු ආධ්‍යාත්මික සේවා අදියර මෙහි එක් කරන්න.",
+        time2Title: "සංවර්ධන කාලය",
+        time2Text: "ප්‍රසාරණ කටයුතු, ජනතා දායකත්වය සහ ප්‍රධාන සංවර්ධන වැඩ මෙහි පෙන්වන්න.",
+        time3Title: "නව ඩිජිටල් පරිච්ඡේදය",
+        time3Text: "පන්සලේ නව ඩිජිටල් හැඳින්වීම, සමාජ සම්බන්ධතා සහ අනාගත ආධ්‍යාත්මික වැඩ මෙහි දක්වන්න.",
+        galleryEyebrow: "දෘශ්‍ය ගැලරිය",
+        galleryTitle: "පූජනීය ස්ථාන සහ සුන්දර අවස්ථා",
+        galleryText: "මෙහි ඇති sample images වෙනුවට ශ්‍රී සුමංගලාරාමයේ සැබෑ ඡායාරූප, උත්සව, ගොඩනැගිලි සහ ප්‍රජාවගේ අවස්ථා යොදන්න.",
+        noticeEyebrow: "පන්සල් නිවේදන",
+        noticeTitle: "විශේෂ නිවේදන සහ ආගමික යාවත්කාලීන කිරීම්",
+        noticeText: "මෙම කොටස පෝය දින නිවේදන, දාන තොරතුරු, ප්‍රජා පණිවිඩ සහ වැදගත් පන්සල් දැනුම්දීම් සඳහා භාවිතා කරන්න.",
+        noticeCard1Title: "මෙම සතියේ පන්සලේ වැඩසටහන්",
+        noticeCard1Text: "සතිපතා වන්දනා වැඩසටහන්, දේශනා වේලාවන්, volunteer updates සහ විශේෂ සිහිගැන්වීම් මෙහි පෙන්වන්න.",
+        noticeItem1Title: "පෝය දින වැඩසටහන",
+        noticeItem1Text: "සිල් වැඩසටහන, භාවනා සහ ධර්ම දේශනා විස්තර.",
+        noticeItem2Title: "Volunteer නිවේදනය",
+        noticeItem2Text: "මෙම සති අන්තයේ පන්සල් පිරිසිදු කිරීම සහ සැරසිලි සහාය.",
+        noticeItem3Title: "විශේෂ බණ",
+        noticeItem3Text: "ගම්මානය සඳහා සන්ධ්‍යා ධර්ම දේශනය සහ ආශිර්වාද වැඩසටහන.",
+        peraheraTitle: "මිහින්දු / පෙරහැර පෙරදසුන",
+        peraheraText: "වාර්ෂික පෙරහැර, උත්සව, පූජනීය සම්ප්‍රදායන් සහ ගම්මාන සැමරුම් සඳහා විශේෂ කොටසක් නිර්මාණය කරන්න.",
+        blogEyebrow: "ලිපි සහ දැනුම්දීම්",
+        blogTitle: "ධර්මය, නිවේදන සහ පන්සලේ පුවත් බෙදාහරින්න",
+        blogText: "මෙම කොටස ආගමික ක්‍රියාකාරකම්, නිවේදන, අධ්‍යාපනික ලිපි සහ පන්සල් ජීවිතය සඳහා භාවිතා කළ හැක.",
+        blogDate1: "2026 මාර්තු",
+        blogTitle1: "අද කාලයේ temple website එකක් වැදගත් වන්නේ ඇයි",
+        blogText1: "පන්සල් වෙබ් අඩවියක් බැතිමතුන්, අධ්‍යාපනය, සංස්කෘතිය සහ සේවය සම්බන්ධ කරන ඩිජිටල් දොරටුවක් වේ.",
+        blogDate2: "2026 මාර්තු",
+        blogTitle2: "පන්සලේ ඉතිහාසය අලංකාරව online පෙන්වීම",
+        blogText2: "දෘශ්‍ය, timeline සහ අර්ථවත් කොටස් භාවිතා කර පන්සලේ කතාව ඉදිරිපත් කරන්න.",
+        blogDate3: "2026 මාර්තු",
+        blogTitle3: "බැතිමතුන්ට සම්බන්ධ වීමට පහසු කිරීම",
+        blogText3: "වැඩසටහන් වේලාවන් සිට contact details දක්වා, පිරිසිදු වෙබ් අඩවියක් අත්දැකීම වඩා හොඳ කරයි.",
+        readMore: "තව කියවන්න",
+        adminEyebrow: "Admin පෙරදසුන",
+        adminTitle: "අනාගතයේ admin panel එකකින් content පහසුවෙන් update කළ හැක",
+        adminText: "පසුව මෙම site එක expand කරලා events, blogs, notices සහ gallery items code නොවෙනස් කරම update කරන්න පුළුවන්.",
+        adminCard1Title: "ඉක්මන් dashboard",
+        adminCard2Title: "Content ක්‍රියා",
+        dash1: "උත්සව",
+        dash2: "ගැලරිය",
+        dash3: "ලිපි",
+        act1: "උත්සවයක් එක් කරන්න",
+        act2: "ඡායාරූපයක් යොදන්න",
+        act3: "Blog ලියන්න",
+        act4: "Notice එකක් දමන්න",
+        contactEyebrow: "පන්සලට පැමිණෙන්න",
+        contactTitle: "සම්බන්ධතා සහ ස්ථානය",
+        contactLabel1: "පන්සලේ නම",
+        contactValue1: "ශ්‍රී සුමංගලාරාමය, කලාපුගම",
+        contactLabel2: "දුරකථන",
+        contactValue2: "+94 55 123 4567",
+        contactLabel3: "විද්‍යුත් තැපෑල",
+        contactValue3: "info@sumangalaramaya.lk",
+        contactLabel4: "විවෘත වේලාවන්",
+        contactValue4: "දිනපතා පෙ.ව. 5:30 – ප.ව. 9:00",
+        mapTitle: "Google Map එකතු කිරීම",
+        mapText: "පසුව මෙහි ශ්‍රී සුමංගලාරාමයේ සැබෑ Google Map location එක embed කළ හැක.",
+        footerText: "කලාපුගම සඳහා ප්‍රතිචාරශීලී භාෂා දෙකේ temple website concept එකකි."
+      }
+    };
+
+    const heroSlides = {
+      en: [
+        { title: "A Sacred Digital Presence for Sri Sumangalaramaya", text: "A responsive, advanced, and peaceful website experience designed for devotees on both mobile and desktop." },
+        { title: "Preserve Heritage, Welcome Devotees, Share Dhamma", text: "Show temple history, gallery, events, blog updates, and community services with elegant visual design." },
+        { title: "Responsive, Creative, and Serene", text: "A premium temple website concept with Sinhala and English language support and smooth transitions." }
+      ],
+      si: [
+        { title: "ශ්‍රී සුමංගලාරාමය සඳහා පූජනීය ඩිජිටල් අත්දැකීමක්", text: "ජංගම සහ පරිගණක දෙකටම ගැළපෙන, නවීන හා ශාන්ත temple website අත්දැකීමක්." },
+        { title: "උරුමය රැකගනිමු, බැතිමතුන් සාදරයෙන් පිළිගනිමු, ධර්මය බෙදාහරිමු", text: "පන්සලේ ඉතිහාසය, ගැලරිය, උත්සව, blog ලිපි සහ සමාජ සේවා අලංකාරව පෙන්වන්න." },
+        { title: "ප්‍රතිචාරශීලී, නිර්මාණශීලී සහ ශාන්ත", text: "සිංහල සහ ඉංග්‍රීසි භාෂා සහය සමඟ premium temple website concept එකකි." }
+      ]
+    };
+
+    let currentLang = 'en';
+    let currentSlide = 0;
+    let sliderIntervalId = null;
+
+    const heroTitle = document.getElementById('heroTitle');
+    const heroText = document.getElementById('heroText');
+    const langToggle = document.getElementById('langToggle');
+    const slides = document.querySelectorAll('.slide');
+    const dotsWrap = document.getElementById('dots');
+    const menuBtn = document.getElementById('menuBtn');
+    const mobilePanel = document.getElementById('mobilePanel');
+    const themeGlowBtn = document.getElementById('themeGlowBtn');
+    const muteVideoBtn = document.getElementById('muteVideoBtn');
+    const heroVideoLayer = document.getElementById('heroVideoLayer');
+    const heroVideo = document.getElementById('heroVideo');
+    const galleryModal = document.getElementById('galleryModal');
+    const galleryModalImg = document.getElementById('galleryModalImg');
+    const closeGalleryModal = document.getElementById('closeGalleryModal');
+    const bannerTempleName = document.getElementById('bannerTempleName');
+    const bannerTemplePlace = document.getElementById('bannerTemplePlace');
+
+    function renderLanguage() {
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang] && Object.prototype.hasOwnProperty.call(translations[currentLang], key)) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+      langToggle.textContent = currentLang === 'en' ? 'සිංහල' : 'English';
+      bannerTempleName.textContent = currentLang === 'en' ? 'SRI SUMANGALARAMAYA' : 'ශ්‍රී සුමංගලාරාමය';
+      bannerTemplePlace.textContent = currentLang === 'en' ? 'KALAPUGAMA' : 'කලාපුගම';
+      renderHeroText();
+    }
+
+    function renderHeroText() {
+      heroTitle.textContent = heroSlides[currentLang][currentSlide].title;
+      heroText.textContent = heroSlides[currentLang][currentSlide].text;
+    }
+
+    function showSlide(index) {
+      currentSlide = index;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+      renderHeroText();
+    }
+
+    function buildDots() {
+      dotsWrap.innerHTML = '';
+      slides.forEach((_, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'dot' + (i === 0 ? ' active' : '');
+        btn.type = 'button';
+        btn.addEventListener('click', () => showSlide(i));
+        dotsWrap.appendChild(btn);
+      });
+    }
+
+    function startSlider() {
+      if (sliderIntervalId !== null) clearInterval(sliderIntervalId);
+      sliderIntervalId = window.setInterval(() => {
+        const next = (currentSlide + 1) % slides.length;
+        showSlide(next);
+      }, 5000);
+    }
+
+    function toggleVideo() {
+      const isOpen = heroVideoLayer.style.display === 'block';
+      if (isOpen) {
+        heroVideoLayer.style.display = 'none';
+        heroVideo.src = '';
+        muteVideoBtn.textContent = '▶ Video';
+        startSlider();
+      } else {
+        heroVideoLayer.style.display = 'block';
+        heroVideo.src = 'https://www.youtube.com/embed/Scxs7L0vhZ4?autoplay=1&mute=1&controls=1&loop=1&playlist=Scxs7L0vhZ4';
+        muteVideoBtn.textContent = '✕ Video';
+        if (sliderIntervalId !== null) clearInterval(sliderIntervalId);
+      }
+    }
+
+    function openGalleryModal(src) {
+      galleryModal.style.display = 'flex';
+      galleryModalImg.src = src;
+    }
+
+    function closeGallery() {
+      galleryModal.style.display = 'none';
+      galleryModalImg.src = '';
+    }
+
+    function runSelfTests() {
+      console.assert(Array.isArray(heroSlides.en) && heroSlides.en.length === slides.length, 'Hero slides should match visible slide count.');
+      console.assert(typeof renderLanguage === 'function', 'renderLanguage should exist.');
+      console.assert(typeof toggleVideo === 'function', 'toggleVideo should exist.');
+      console.assert(Boolean(langToggle && menuBtn && galleryModal), 'Critical DOM nodes should exist.');
+    }
+
+    buildDots();
+    renderLanguage();
+    startSlider();
+    runSelfTests();
+
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'si' : 'en';
+      renderLanguage();
+    });
+
+    menuBtn.addEventListener('click', () => {
+      mobilePanel.classList.toggle('open');
+      menuBtn.textContent = mobilePanel.classList.contains('open') ? '✕' : '☰';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobilePanel.classList.remove('open');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    themeGlowBtn.addEventListener('click', () => {
+      document.body.classList.toggle('temple-glow');
+      themeGlowBtn.textContent = document.body.classList.contains('temple-glow') ? 'Classic Mode' : 'Temple Mode';
+    });
+
+    muteVideoBtn.addEventListener('click', toggleVideo);
+
+    document.querySelectorAll('.gallery-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        openGalleryModal(item.dataset.full);
+      });
+    });
+
+    closeGalleryModal.addEventListener('click', closeGallery);
+
+    galleryModal.addEventListener('click', (event) => {
+      if (event.target === galleryModal) closeGallery();
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const runtimeStyle = document.createElement('style');
+    runtimeStyle.textContent = `
+      body.temple-glow{
+        background:
+          radial-gradient(circle at top left, rgba(244,191,76,0.26), transparent 30%),
+          radial-gradient(circle at bottom right, rgba(219,120,35,0.18), transparent 30%),
+          linear-gradient(180deg,#fff7eb 0%, #fbf3e2 44%, #fff 100%);
+      }
+      body.temple-glow .card,
+      body.temple-glow .feature-card,
+      body.temple-glow .event-card,
+      body.temple-glow .blog-card,
+      body.temple-glow .stat{
+        box-shadow:0 22px 54px rgba(166,114,23,0.12);
+      }
+    `;
+    document.head.appendChild(runtimeStyle);
+  </script>
+</body>
+</html>
